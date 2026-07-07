@@ -1,12 +1,11 @@
 import helpers.AuthorizationUserHelper;
+import helpers.Browser;
 import helpers.DeleteUserHelper;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import project.AuthorizationUser;
 import project.Config;
 import project.EntranceStellarBurgers;
@@ -18,6 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RegistrationTest {
+
+    private static final String BROWSER_CHROM = "chrom";
+    private static final String BROWSER_YANDEX = "yandex";
     private WebDriver driver;
     private EntranceStellarBurgers entrancePage;
     private HomePageStellarBurgers homePage;
@@ -27,16 +29,16 @@ public class RegistrationTest {
 
     @BeforeEach
     public void setUp() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
+        Browser browserFactory = new Browser();
+        driver = browserFactory.getWebDriver(BROWSER_YANDEX);
         driver.get(Config.pageUrl);
         homePage = new HomePageStellarBurgers(driver);
         entrancePage = new EntranceStellarBurgers(driver);
 
         int random = new Random().nextInt(100);
-        name = "Name_" + random;
-        email = "Email_" + random + "@yandex.ru";
-        password = "Pass_" + random;
+        name = "Name__" + random;
+        email = "Email__" + random + "@yandex.ru";
+        password = "Pass__" + random;
     }
 
 

@@ -16,9 +16,10 @@ public class EntranceStellarBurgers {
 
     // Окно "Регистрации"
     private By nameRegisterField = By.xpath(".//div[label[text()='Имя']]//input");
-    private By emailregisterField = By.xpath(".//div[label[text()='Email']]//input");
-    private By passwordlregisterField = By.xpath(".//div[label[text()='Пароль']]//input");
+    private By emailRegisterField = By.xpath(".//div[label[text()='Email']]//input");
+    private By passwordlRegisterField = By.xpath(".//div[label[text()='Пароль']]//input");
     private By registerEndButton = By.xpath(".//button[text()='Зарегистрироваться']");
+    private By entranceButton = By.xpath(".//a[contains(@class, 'Auth_link__1fOlj') and text()='Войти']");
 
     // Окно "Восстановление пароля"
     private By emailRecoveryField = By.xpath(".//form/fieldset[1]//input[@type='text' and @name='name']");
@@ -42,8 +43,8 @@ public class EntranceStellarBurgers {
     public void formRegister(String name, String email, String password) {
         webDriver.findElement(registerButton).click();
         webDriver.findElement(nameRegisterField).sendKeys(name);
-        webDriver.findElement(emailregisterField).sendKeys(email);
-        webDriver.findElement(passwordlregisterField).sendKeys(password);
+        webDriver.findElement(emailRegisterField).sendKeys(email);
+        webDriver.findElement(passwordlRegisterField).sendKeys(password);
         webDriver.findElement(registerEndButton).click();
     }
 
@@ -62,5 +63,20 @@ public class EntranceStellarBurgers {
     @Step("Получить текст ошибки для пароля")
     public String getPasswordErrorText() {
         return webDriver.findElement(passwordError).getText();
+    }
+
+    @Step("Кликнуть по кнопке 'Зарегистрироваться'")
+    public void clickRegisterButton() {
+        webDriver.findElement(registerButton).click();
+    }
+
+    @Step("Кликнуть по кнопке 'Восстановить пароль'")
+    public void clickRecoverPasswordButton() {
+        webDriver.findElement(recoverPasswordButton).click();
+    }
+
+    @Step("Кликнуть по кнопке 'Войти'")
+    public void clickEntranceRegisterButton() {
+        webDriver.findElement(entranceButton).click();
     }
 }
