@@ -24,20 +24,28 @@ public class ConstructorTest {
     }
 
     @Test
-    @DisplayName("Проверка что работают переходы к разделам:«Булки», «Соусы», «Начинки»")
-    public void sectionsAssembleBurger() {
+    @DisplayName("Переход к разделу «Булки»")
+    public void sectionsBuns() {
+        homePage.clickFillingsButton();
+        homePage.clickBunsButton();
+        String activeTab = homePage.getActiveButtonText();
+        assertEquals("Булки", activeTab);
+    }
 
+    @Test
+    @DisplayName("Переход к разделу «Соусы»")
+    public void sectionsSauces() {
+        homePage.clickSaucesButton();
+        String activeTab = homePage.getActiveButtonText();
+        assertEquals("Соусы", activeTab);
+    }
+
+    @Test
+    @DisplayName("Переход к разделу «Начинки»")
+    public void sectionsFillings() {
         homePage.clickFillingsButton();
         String activeTab = homePage.getActiveButtonText();
         assertEquals("Начинки", activeTab);
-
-        homePage.clickSaucesButton();
-        activeTab = homePage.getActiveButtonText();
-        assertEquals("Соусы", activeTab);
-
-        homePage.clickBunsButton();
-        activeTab = homePage.getActiveButtonText();
-        assertEquals("Булки", activeTab);
     }
 
     @AfterEach
