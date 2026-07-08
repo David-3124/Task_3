@@ -18,8 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RegistrationTest {
 
-    private static final String BROWSER_CHROM = "chrom";
-    private static final String BROWSER_YANDEX = "yandex";
+    private static final String BROWSER = "yandex";
     private WebDriver driver;
     private EntranceStellarBurgers entrancePage;
     private HomePageStellarBurgers homePage;
@@ -30,7 +29,7 @@ public class RegistrationTest {
     @BeforeEach
     public void setUp() {
         Browser browserFactory = new Browser();
-        driver = browserFactory.getWebDriver(BROWSER_YANDEX);
+        driver = browserFactory.getWebDriver(BROWSER);
         driver.get(Config.pageUrl);
         homePage = new HomePageStellarBurgers(driver);
         entrancePage = new EntranceStellarBurgers(driver);
